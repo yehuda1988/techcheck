@@ -20,7 +20,11 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Build launcher
-        run: dotnet build build/src/TechCheck.csproj -c Release -o out
+        shell: pwsh
+        run: |
+          $proj = Get-ChildItem -Path build/src -Filter *.csproj | Select-Object -First 1
+          if (-not $proj) { throw "no .csproj found under build/src" }
+          dotnet build $proj.FullName -c Release -o out
 
       - name: Show artifact hash
         shell: pwsh
