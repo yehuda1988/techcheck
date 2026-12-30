@@ -20,6 +20,7 @@
     <AssemblyTitle>TechCheck</AssemblyTitle>
     <Description>Read-only technician diagnostic tool for Windows</Description>
     <Copyright>2026</Copyright>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
 
   <ItemGroup>
@@ -44,5 +45,9 @@
       <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" Condition="'%(Filename)' == 'System.Management.Automation'" />
     </ItemGroup>
   </Target>
+
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+  </ItemGroup>
 
 </Project>
