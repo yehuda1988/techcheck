@@ -1,0 +1,688 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דוח בדיקת מחשב - משפחת כהן</title>
+<style>
+:root {
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --ink: #1b2330;
+  --muted: #667085;
+  --line: #e3e6eb;
+  --red: #c01048;
+  --amber: #b54708;
+  --green: #067647;
+  --blue: #175cd3;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif; font-size: 15.5px; line-height: 1.6;
+  direction: rtl;
+}
+.wrap { max-width: 1100px; margin: 0 auto; padding: 22px 16px 60px; }
+header.cover {
+  background: linear-gradient(135deg, #0f2d47, #1d5583);
+  color: #fff; border-radius: 16px; padding: 26px 28px 22px; margin-bottom: 16px;
+}
+header.cover h1 { margin: 0 0 10px; font-size: 30px; letter-spacing: 0.2px; }
+.cover-grid { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 14.5px; color: #d6e6f5; }
+.cover-grid b { color: #fff; font-weight: 600; }
+.verdict {
+  border-radius: 14px; padding: 18px 20px; margin-bottom: 16px;
+  border: 1px solid var(--line); background: #fff;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.verdict .big {
+  font-size: 24px; font-weight: 700; padding: 6px 18px; border-radius: 999px; white-space: nowrap;
+}
+.verdict.red .big { background: #ffe4e8; color: var(--red); }
+.verdict.amber .big { background: #fef0c7; color: var(--amber); }
+.verdict.green .big { background: #d1fadf; color: var(--green); }
+.verdict .why { color: var(--muted); font-size: 15px; }
+section {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px 20px 20px; margin-bottom: 14px;
+}
+section > h2 { margin: 0 0 4px; font-size: 20px; }
+section > h2 .num {
+  background: #eaf1fb; color: var(--blue); border-radius: 8px; font-size: 13px;
+  padding: 1px 9px; font-weight: 700; margin-inline-end: 8px;
+}
+.sub { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 2px; }
+.chip {
+  display: inline-block; border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 600;
+  background: #eef1f5; color: #475467;
+}
+.chip.red { background: #ffe4e8; color: var(--red); }
+.chip.amber { background: #fef0c7; color: var(--amber); }
+.chip.green { background: #d1fadf; color: var(--green); }
+.chip.info { background: #e0eaff; color: var(--blue); }
+ul.found { margin: 6px 0 0; padding: 0 0 0 0; list-style: none; }
+ul.found li {
+  padding: 9px 0 9px 0; border-bottom: 1px dashed var(--line); display: flex; gap: 10px; align-items: flex-start;
+}
+ul.found li:last-child { border-bottom: 0; }
+.dot { width: 11px; height: 11px; border-radius: 50%; margin-top: 8px; flex: 0 0 11px; }
+.dot.red { background: var(--red); }
+.dot.amber { background: var(--amber); }
+ol.recs { margin: 6px 0 0; padding-inline-start: 22px; }
+ol.recs li { padding: 4px 0; }
+.kpis { display: flex; flex-wrap: wrap; gap: 10px; }
+.kpi { flex: 1 1 165px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fbfcfd; }
+.kpi-cap { color: var(--muted); font-size: 12.5px; }
+.kpi-val { font-size: 19px; font-weight: 700; margin-top: 2px; }
+.kpi-sub { color: var(--muted); font-size: 12px; }
+.tw { overflow-x: auto; margin: 10px 0 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: right; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: #f7f9fb; color: #475467; font-weight: 600; font-size: 13px; white-space: nowrap; }
+tbody tr:nth-child(even) { background: #fcfcfd; }
+td.empty { color: var(--muted); text-align: center; }
+.bar { background: #eef1f5; border-radius: 999px; height: 9px; width: 100%; min-width: 80px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--green); border-radius: 999px; }
+.bar.amber i { background: var(--amber); }
+.bar.red i { background: var(--red); }
+.note { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+.clean { border: 1px solid #abefc6; background: #ecfdf3; border-radius: 10px; padding: 14px 16px; color: #05603a; font-weight: 600; }
+.appendix { page-break-before: always; }
+footer { color: var(--muted); font-size: 12.5px; text-align: center; margin-top: 20px; }
+@media print {
+  body { background: #fff; font-size: 12.5px; }
+  .wrap { max-width: none; padding: 0; }
+  section, header.cover, .verdict { border-radius: 8px; }
+  section { break-inside: avoid; }
+}
+</style>
+</head><body><div class="wrap">
+<header class="cover">
+<h1>דוח בדיקת מחשב</h1>
+<div class="cover-grid">
+<span>לקוח: <b>משפחת כהן</b></span>
+<span>מס&#39; עבודה: <b>J-1042</b></span>
+<span>טכנאי: <b>יוסי לוי</b></span>
+<span>תאריך: <b>30/12/2026 11:01</b></span>
+<span>מחשב: <b>DESKTOP-7K2M9</b></span>
+<span>דגם: <b>HP Pavilion 15-eg</b></span>
+<span>מערכת: <b>Microsoft Windows 11 Home 23H2</b></span>
+</div>
+</header>
+<div class="verdict red">
+<div class="big">נדרשת התערבות</div>
+<div class="why">נמצאו 2 ממצאים דחופים ו-9 לבדיקה.</div>
+</div>
+<section>
+<h2><span class="num">1</span> מצב לפי נושא</h2>
+<p class="sub">כל נושא נבדק בנפרד. ירוק פירושו שלא נמצאה בעיה.</p>
+<div class="chips">
+<span class="chip amber">מערכת: לבדיקה</span>
+<span class="chip red">אחסון: דחוף</span>
+<span class="chip amber">חומרה: לבדיקה</span>
+<span class="chip amber">התקנים: לבדיקה</span>
+<span class="chip amber">קירור: לבדיקה</span>
+<span class="chip green">רשת: תקין</span>
+<span class="chip green">אבטחה: תקין</span>
+<span class="chip amber">עדכונים: לבדיקה</span>
+<span class="chip amber">אתחול: לבדיקה</span>
+<span class="chip red">שירותים: דחוף</span>
+</div>
+</section>
+<section>
+<h2><span class="num">2</span> מה מצאנו</h2>
+<p class="sub">הדברים שדורשים תשומת לב, בשפה פשוטה.</p>
+<ul class="found">
+<li><span class="dot red"></span><span>הכונן של Windows כמעט מלא. מחשב עם דיסק מלא נהיה איטי ולא מצליח להתקין עדכונים.</span></li>
+<li><span class="dot red"></span><span>שירות שרץ מתיקייה זמנית או מתיקיית משתמש הוא דפוס נפוץ של תוכנה לא רצויה.</span></li>
+<li><span class="dot amber"></span><span>עדכוני Windows הותקנו אבל המחשב לא אותחל מאז, ולכן הם לא הושלמו.</span></li>
+<li><span class="dot amber"></span><span>המחשב לא קיבל עדכוני מערכת כבר חודש וחצי ויותר. זה פער אבטחה.</span></li>
+<li><span class="dot amber"></span><span>פריט שעולה עם Windows מתיקייה זמנית או בהפעלה מוסתרת. לרוב זו תוכנה שהותקנה בצורה לא מסודרת, ולפעמים משהו לא רצוי.</span></li>
+<li><span class="dot amber"></span><span>תוכנית שאמורה לעלות עם Windows כבר לא קיימת במחשב. היא לא עושה כלום, אבל מוסיפה שגיאה ומאיטה את האתחול.</span></li>
+<li><span class="dot amber"></span><span>הזיכרון בשימוש גבוה. עוד קצת עומס והמחשב יתחיל להתקע.</span></li>
+<li><span class="dot amber"></span><span>המחשב מתחמם (84&#176;C).</span></li>
+<li><span class="dot amber"></span><span>יש התקן במחשב שלא עובד כמו שצריך: Unknown USB Device.</span></li>
+<li><span class="dot amber"></span><span>הסוללה נשחקה (30%). זמן העבודה בלי חשמל התקצר.</span></li>
+<li><span class="dot amber"></span><span>שירותים שאמורים לעלות עם Windows לא עלו. חלקם לא קריטיים, אבל זה סימן שמשהו לא תקין או שתוכנה הוסרה ולא נוקתה.</span></li>
+</ul>
+</section>
+<section>
+<h2><span class="num">3</span> המלצות</h2>
+<ol class="recs">
+<li>לפנות מקום בכונן או להוסיף מקום</li>
+<li>לבדוק את השירות מול הלקוח לפני שממשיכים</li>
+<li>לאתחל את המחשב כדי להשלים את העדכונים</li>
+<li>להריץ Windows Update עד סוף</li>
+<li>לבדוק את הפריט מול הלקוח ולהסיר אם אינו מזוהה</li>
+<li>להסיר את הפריט מהאתחול</li>
+<li>לבדוק אילו תוכניות צורכות זיכרון</li>
+<li>לנקות אבק מהמחשב</li>
+<li>להתקין דרייבר או לבדוק את ההתקן</li>
+<li>להחליף סוללה אם המחשב משמש נייד</li>
+<li>לבדוק את השירותים האלה</li>
+</ol>
+</section>
+<section>
+<h2><span class="num">4</span> מדדים במבט אחד</h2>
+<div class="kpis">
+<div class="kpi"><div class="kpi-cap">מקום פנוי ב-C:</div><div class="kpi-val">‎9.4 GB פנוי</div><div class="kpi-sub">96% בשימוש</div></div>
+<div class="kpi"><div class="kpi-cap">בריאות כוננים</div><div class="kpi-val">תקין</div><div class="kpi-sub">כונן אחד</div></div>
+<div class="kpi"><div class="kpi-cap">בלאי סוללה</div><div class="kpi-val">30%</div><div class="kpi-sub">טעינה 74%</div></div>
+<div class="kpi"><div class="kpi-cap">זיכרון</div><div class="kpi-val">‎8.0 GB</div><div class="kpi-sub">86.2% בשימוש</div></div>
+<div class="kpi"><div class="kpi-cap">טמפרטורה מקסימלית</div><div class="kpi-val">‎84&#176;C</div><div class="kpi-sub">חיישן פנימי</div></div>
+<div class="kpi"><div class="kpi-cap">עדכון Windows אחרון</div><div class="kpi-val">לפני 96 ימים</div><div class="kpi-sub">KB5039212</div></div>
+</div>
+</section>
+<section>
+<h2><span class="num">5</span> פירוט הממצאים</h2>
+<div class="tw"><table>
+<thead><tr>
+<th>דחיפות</th>
+<th>נושא</th>
+<th>מה נמצא</th>
+<th>מה זה אומר</th>
+<th>המלצה</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="chip red">דחוף</span></td>
+<td>אחסון</td>
+<td>כונן C: כמעט מלא: 96% בשימוש, פנוי 9.4 GB</td>
+<td>הכונן של Windows כמעט מלא. מחשב עם דיסק מלא נהיה איטי ולא מצליח להתקין עדכונים.</td>
+<td>לפנות מקום בכונן או להוסיף מקום</td>
+</tr>
+<tr>
+<td><span class="chip red">דחוף</span></td>
+<td>שירותים</td>
+<td>שירות מתיקייה לא שגרתית: WinUpdHelper</td>
+<td>שירות שרץ מתיקייה זמנית או מתיקיית משתמש הוא דפוס נפוץ של תוכנה לא רצויה.</td>
+<td>לבדוק את השירות מול הלקוח לפני שממשיכים</td>
+</tr>
+<tr>
+<td><span class="chip amber">לבדיקה</span></td>
+<td>עדכונים</td>
+<td>ממתין אתחול להשלמת התקנת עדכונים</td>
+<td>עדכוני Windows הותקנו אבל המחשב לא אותחל מאז, ולכן הם לא הושלמו.</td>
+<td>לאתחל את המחשב כדי להשלים את העדכונים</td>
+</tr>
+<tr>
+<td><span class="chip amber">לבדיקה</span></td>
+<td>עדכונים</td>
+<td>העדכון האחרון הותקן לפני 96 ימים</td>
+<td>המחשב לא קיבל עדכוני מערכת כבר חודש וחצי ויותר. זה פער אבטחה.</td>
+<td>להריץ Windows Update עד סוף</td>
+</tr>
+<tr>
+<td><span class="chip amber">לבדיקה</span></td>
+<td>אתחול</td>
+<td>פריט אתחול לא שגרתי: UpdateHelper</td>
+<td>פריט שעולה עם Windows מתיקייה זמנית או בהפעלה מוסתרת. לרוב זו תוכנה שהותקנה בצורה לא מסודרת, ולפעמים משהו לא רצוי.</td>
+<td>לבדוק את הפריט מול הלקוח ולהסיר אם אינו מזוהה</td>
+</tr>
+<tr>
+<td><span class="chip amber">לבדיקה</span></td>
+<td>אתחול</td>
+<td>פריט אתחול שבור: OldPrinterTool</td>
+<td>תוכנית שאמורה לעלות עם Windows כבר לא קיימת במחשב. היא לא עושה כלום, אבל מוסיפה שגיאה ומאיטה את האתחול.</td>
+<td>להסיר את הפריט מהאתחול</td>
+</tr>
+<tr>
+<td><span class="chip amber">לבדיקה</span></td>
+<td>מערכת</td>
+<td>זיכרון ה-RAM בשימוש גבוה: 86.2%</td>
+<td>הזיכרון בשימוש גבוה. עוד קצת עומס והמחשב יתחיל להתקע.</td>
+<td>לבדוק אילו תוכניות צורכות זיכרון</td>
+</tr>
+<tr>
+<td><span class="chip amber">לבדיקה</span></td>
+<td>קירור</td>
+<td>טמפרטורה גבוהה: 84&#176;C</td>
+<td>המחשב מתחמם (84&#176;C).</td>
+<td>לנקות אבק מהמחשב</td>
+</tr>
+<tr>
+<td><span class="chip amber">לבדיקה</span></td>
+<td>התקנים</td>
+<td>Unknown USB Device (Device Descriptor Request Failed): התקן דיווח על תקלה (43)</td>
+<td>יש התקן במחשב שלא עובד כמו שצריך: Unknown USB Device.</td>
+<td>להתקין דרייבר או לבדוק את ההתקן</td>
+</tr>
+<tr>
+<td><span class="chip amber">לבדיקה</span></td>
+<td>חומרה</td>
+<td>בלאי סוללה 30% - זמן הסוללה התקצר</td>
+<td>הסוללה נשחקה (30%). זמן העבודה בלי חשמל התקצר.</td>
+<td>להחליף סוללה אם המחשב משמש נייד</td>
+</tr>
+<tr>
+<td><span class="chip amber">לבדיקה</span></td>
+<td>שירותים</td>
+<td>1 שירותים מוגדרים לעלות לבד ולא רצים: HPDeviceMonitor</td>
+<td>שירותים שאמורים לעלות עם Windows לא עלו. חלקם לא קריטיים, אבל זה סימן שמשהו לא תקין או שתוכנה הוסרה ולא נוקתה.</td>
+<td>לבדוק את השירותים האלה</td>
+</tr>
+</tbody></table></div>
+</section>
+<div class="appendix">
+<section>
+<h2>נספח: נתונים טכניים</h2>
+<p class="sub">הנתונים שמאחורי הסיכום. לטכנאי ולמי שרוצה את הפרטים.</p>
+</section>
+<section>
+<h2><span class="num">6</span> מערכת</h2>
+<div class="tw"><table>
+<thead><tr>
+<th>שדה</th>
+<th>ערך</th>
+</tr></thead><tbody>
+<tr>
+<td>שם מחשב</td>
+<td>DESKTOP-7K2M9</td>
+</tr>
+<tr>
+<td>משתמש</td>
+<td>‎DESKTOP-7K2M9\dana</td>
+</tr>
+<tr>
+<td>מערכת הפעלה</td>
+<td>Microsoft Windows 11 Home 23H2</td>
+</tr>
+<tr>
+<td>גרסה ובנייה</td>
+<td>Windows 10.0.22631 / 22631</td>
+</tr>
+<tr>
+<td>ארכיטקטורה</td>
+<td>64-bit</td>
+</tr>
+<tr>
+<td>יצרן ודגם</td>
+<td>HP Pavilion 15-eg</td>
+</tr>
+<tr>
+<td>מעבדים לוגיים</td>
+<td>8</td>
+</tr>
+<tr>
+<td>זיכרון פיזי</td>
+<td>‎8.0 GB</td>
+</tr>
+<tr>
+<td>זמן מאתחול</td>
+<td>18 ימים, 3 שעות, 12 דקות</td>
+</tr>
+<tr>
+<td>תאריך התקנה</td>
+<td>03/11/2022 10:20</td>
+</tr>
+<tr>
+<td>אזור זמן</td>
+<td>(UTC+02:00) Jerusalem</td>
+</tr>
+<tr>
+<td>הרשאות</td>
+<td>מנהל</td>
+</tr>
+</tbody></table></div>
+</section>
+<section>
+<h2><span class="num">7</span> אחסון</h2>
+<div class="tw"><table>
+<thead><tr>
+<th>כונן</th>
+<th>תווית</th>
+<th>מערכת קבצים</th>
+<th>נפח</th>
+<th>פנוי</th>
+<th>בשימוש</th>
+</tr></thead><tbody>
+<tr>
+<td>C:</td>
+<td>Windows</td>
+<td>NTFS</td>
+<td>‎237.0 GB</td>
+<td>‎9.4 GB</td>
+<td>96%<div class="bar red"><i style="width:96%"></i></div></td>
+</tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead><tr>
+<th>דיסק</th>
+<th>סוג</th>
+<th>ממשק</th>
+<th>נפח</th>
+<th>בריאות</th>
+<th>שחיקה</th>
+<th>טמפרטורה</th>
+<th>שעות עבודה</th>
+</tr></thead><tbody>
+<tr>
+<td>Samsung MZVLQ256HBJD</td>
+<td>SSD</td>
+<td>NVMe</td>
+<td>‎256.0 GB</td>
+<td>תקין</td>
+<td>24%</td>
+<td>‎44&#176;C</td>
+<td>8,420 שעות</td>
+</tr>
+</tbody></table></div>
+</section>
+<section>
+<h2><span class="num">8</span> חומרה</h2>
+<div class="tw"><table>
+<thead><tr>
+<th>שדה</th>
+<th>ערך</th>
+</tr></thead><tbody>
+<tr>
+<td>מעבד</td>
+<td>11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz</td>
+</tr>
+<tr>
+<td>ליבות / תהליכונים</td>
+<td>4 / 8</td>
+</tr>
+<tr>
+<td>מהירות מקסימלית</td>
+<td>‎2400 MHz</td>
+</tr>
+<tr>
+<td>לוח אם</td>
+<td>HP 8846</td>
+</tr>
+<tr>
+<td>BIOS</td>
+<td>AMI F.32</td>
+</tr>
+<tr>
+<td>תאריך BIOS</td>
+<td>11/05/2023</td>
+</tr>
+<tr>
+<td>חריצי זיכרון</td>
+<td>1 בשימוש מתוך 2</td>
+</tr>
+<tr>
+<td>סוללה</td>
+<td>טעינה 74% | בלאי 30%</td>
+</tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead><tr>
+<th>חריץ</th>
+<th>נפח</th>
+<th>סוג</th>
+<th>מהירות</th>
+<th>יצרן</th>
+<th>מק&quot;ט</th>
+</tr></thead><tbody>
+<tr>
+<td>Bottom-Slot 1</td>
+<td>‎8 GB</td>
+<td>DDR4</td>
+<td>‎3200 MHz</td>
+<td>Samsung</td>
+<td>M471A1K43DB1-CWE</td>
+</tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead><tr>
+<th>כרטיס גרפי</th>
+<th>גרסת דרייבר</th>
+<th>תאריך דרייבר</th>
+<th>זיכרון</th>
+<th>רזולוציה</th>
+</tr></thead><tbody>
+<tr>
+<td>Intel(R) Iris(R) Xe Graphics</td>
+<td>31.0.101.4502</td>
+<td>15/02/2024</td>
+<td>‎1.0 GB</td>
+<td>‎1920x1080 @ 60Hz</td>
+</tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead><tr>
+<th>התקן</th>
+<th>מחלקה</th>
+<th>משמעות</th>
+<th>קוד</th>
+</tr></thead><tbody>
+<tr>
+<td>Unknown USB Device (Device Descriptor Request Failed)</td>
+<td>USB</td>
+<td>התקן דיווח על תקלה (43)</td>
+<td><span class="chip red">קוד 43</span></td>
+</tr>
+</tbody></table></div>
+<p class="note">התקנים עם קוד שגיאה שונה מאפס. לרוב מדובר בדרייבר חסר.</p>
+</section>
+<section>
+<h2><span class="num">9</span> תחזוקה</h2>
+<div class="tw"><table>
+<thead><tr>
+<th>שדה</th>
+<th>ערך</th>
+</tr></thead><tbody>
+<tr>
+<td>עדכון אחרון</td>
+<td>KB5039212 (25/09/2026 11:01)</td>
+</tr>
+<tr>
+<td>ימים מאז עדכון</td>
+<td>96 ימים</td>
+</tr>
+<tr>
+<td>ממתין אתחול</td>
+<td>כן</td>
+</tr>
+<tr>
+<td>שירות עדכונים</td>
+<td>Running</td>
+</tr>
+<tr>
+<td>הגנת זמן אמת</td>
+<td>פעיל</td>
+</tr>
+<tr>
+<td>גיל חתימות אנטי-וירוס</td>
+<td>3 ימים</td>
+</tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead><tr>
+<th>פריט אתחול</th>
+<th>מקור</th>
+<th>סימון</th>
+<th>פקודה</th>
+</tr></thead><tbody>
+<tr>
+<td>OneDrive</td>
+<td>רישום, המשתמש הנוכחי</td>
+<td></td>
+<td>‎&quot;C:\Users\dana\AppData\Local\Microsoft\OneDrive\OneDrive.exe&quot; /background</td>
+</tr>
+<tr>
+<td>HPJumpStart</td>
+<td>רישום, כל המשתמשים</td>
+<td></td>
+<td>‎C:\Program Files\HP\HP JumpStart\HPJumpStart.exe</td>
+</tr>
+<tr>
+<td>UpdateHelper</td>
+<td>רישום, המשתמש הנוכחי</td>
+<td>לא שגרתי</td>
+<td>‎&quot;C:\Users\dana\AppData\Local\Temp\upd_8812.exe&quot; /run</td>
+</tr>
+<tr>
+<td>OldPrinterTool</td>
+<td>רישום, כל המשתמשים</td>
+<td>שבור</td>
+<td>‎C:\Program Files\OldPrinter\tool.exe</td>
+</tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead><tr>
+<th>שירות</th>
+<th>תיאור</th>
+<th>מצב</th>
+<th>סיבה</th>
+<th>נתיב</th>
+</tr></thead><tbody>
+<tr>
+<td>HPDeviceMonitor</td>
+<td>HP Device Monitor Service</td>
+<td>מופסק</td>
+<td>מוגדר אוטומטי ולא רץ</td>
+<td>‎C:\Program Files\HP\HPDeviceMonitor\dm.exe</td>
+</tr>
+<tr>
+<td>WinUpdHelper</td>
+<td>Windows Update Helper</td>
+<td>פעיל</td>
+<td>נתיב לא שגרתי</td>
+<td>‎C:\Users\dana\AppData\Roaming\upd\helper.exe</td>
+</tr>
+</tbody></table></div>
+</section>
+<section>
+<h2><span class="num">10</span> קירור ומאווררים</h2>
+<p class="sub">מקור הנתונים: root/LibreHardwareMonitor</p>
+<div class="tw"><table>
+<thead><tr>
+<th>סוג</th>
+<th>חיישן</th>
+<th>ערך</th>
+</tr></thead><tbody>
+<tr>
+<td>טמפרטורה</td>
+<td>CPU Package</td>
+<td>‎81.0&#176;C</td>
+</tr>
+<tr>
+<td>טמפרטורה</td>
+<td>Core Max</td>
+<td>‎84.0&#176;C</td>
+</tr>
+<tr>
+<td>מאוורר</td>
+<td>CPU Fan</td>
+<td>‎2,600 RPM</td>
+</tr>
+<tr>
+<td>הספק</td>
+<td>CPU Package Power</td>
+<td>‎28.4 W</td>
+</tr>
+</tbody></table></div>
+</section>
+<section>
+<h2><span class="num">11</span> רשת</h2>
+<div class="tw"><table>
+<thead><tr>
+<th>בדיקה</th>
+<th>יעד</th>
+<th>תוצאה</th>
+<th>פירוט</th>
+</tr></thead><tbody>
+<tr>
+<td>שער ברירת מחדל</td>
+<td>192.168.1.1</td>
+<td><span class="chip green">תקין</span></td>
+<td>ping</td>
+</tr>
+<tr>
+<td>פתרון שמות (DNS)</td>
+<td>www.microsoft.com</td>
+<td><span class="chip green">תקין</span></td>
+<td>31 מ&quot;ש</td>
+</tr>
+<tr>
+<td>יציאה לאינטרנט</td>
+<td>1.1.1.1:443</td>
+<td><span class="chip green">תקין</span></td>
+<td>52 מ&quot;ש</td>
+</tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead><tr>
+<th>מתאם</th>
+<th>תיאור</th>
+<th>מצב</th>
+<th>מהירות</th>
+<th>MAC</th>
+</tr></thead><tbody>
+<tr>
+<td>Wi-Fi</td>
+<td>Realtek RTL8822CE 802.11ac PCIe Adapter</td>
+<td>Up</td>
+<td>‎390 Mbps</td>
+<td>‎2C-6D-C1-4A-9B-22</td>
+</tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead><tr>
+<th>מתאם</th>
+<th>כתובת IP</th>
+<th>שער</th>
+<th>שרתי DNS</th>
+</tr></thead><tbody>
+<tr>
+<td>Wi-Fi</td>
+<td>‎192.168.1.44</td>
+<td>‎192.168.1.1</td>
+<td>‎192.168.1.1, 8.8.8.8</td>
+</tr>
+</tbody></table></div>
+<p class="note">Wi-Fi: Cohens_5G | קליטה 62% | 802.11ac</p>
+</section>
+<section>
+<h2><span class="num">12</span> יישומים</h2>
+<div class="tw"><table>
+<thead><tr>
+<th>תהליך</th>
+<th>PID</th>
+<th>מעבד</th>
+<th>זיכרון</th>
+</tr></thead><tbody>
+<tr>
+<td>chrome</td>
+<td>6120</td>
+<td>22.4%</td>
+<td>‎980 MB</td>
+</tr>
+<tr>
+<td>MsMpEng</td>
+<td>3204</td>
+<td>8.1%</td>
+<td>‎260 MB</td>
+</tr>
+<tr>
+<td>Teams</td>
+<td>7788</td>
+<td>5.2%</td>
+<td>‎610 MB</td>
+</tr>
+</tbody></table></div>
+<p class="note">חיבורי TCP פעילים כרגע: 41</p>
+</section>
+</div>
+<section>
+<h2><span class="num">13</span> מה לא נאסף</h2>
+<p class="sub">פריטים שלא היו זמינים לקריאה במחשב הזה. הכלי ממשיך בלעדיהם.</p>
+<div class="tw"><table>
+<thead><tr>
+<th>פריט</th>
+</tr></thead><tbody>
+<tr>
+<td>BatteryCycleCount: Not supported on this platform</td>
+</tr>
+</tbody></table></div>
+</section>
+<footer>
+נבדק על ידי: יוסי לוי | 30/12/2026 11:01 | TechCheck 1.0
+<br>
+קריאה בלבד: הכלי לא משנה הגדרות, לא מוחק קבצים ולא מתקין דבר.
+</footer>
+</div></body></html>
