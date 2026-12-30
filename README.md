@@ -5,10 +5,10 @@
 
 ## הרצה
 
-**הכי פשוט:** `TechCheck.exe` - קובץ אחד, דאבל-קליק. אין התקנה.
+**הכי פשוט:** \`TechCheck.exe\` - קובץ אחד, דאבל-קליק. אין התקנה.
 אפשר להריץ אותו ישירות מדיסק USB.
 
-**מהסקריפט:** `Start.bat` לממשק, או `Start-CLI.bat` לדוח בלבד.
+**מהסקריפט:** \`Start.bat\` לממשק, או \`Start-CLI.bat\` לדוח בלבד.
 
 אם Windows מציג אזהרת SmartScreen: "מידע נוסף" ואז "הפעל בכל זאת". הקובץ לא חתום.
 
@@ -38,7 +38,7 @@
 8. **נספח טכני** - כל הנתונים הגולמיים, כולל תוכניות אתחול ושירותים.
 
 שם הלקוח והטכנאי מוזנים בסרגל העליון של הממשק, ונכנסים לדוח.
-הדוח נשמר בתיקיית `Reports` שליד הקובץ, ואפשר לבחור תיקייה אחרת (למשל על הדיסק און קי).
+הדוח נשמר בתיקיית \`Reports\` שליד הקובץ, ואפשר לבחור תיקייה אחרת (למשל על הדיסק און קי).
 
 ## הרשאות
 
@@ -47,7 +47,7 @@
 ## קירור ומאווררים (אופציונלי)
 
 1. מורידים את LibreHardwareMonitor מהמקור הרשמי בלבד:
-   https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases
+ https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases
 2. מריצים כמנהל ומשאירים פתוח.
 3. אם יש בתפריט Options אפשרות WMI Provider, מפעילים אותה.
 
@@ -61,14 +61,14 @@
 
 ## קבצים
 
-```
-TechCheck.exe        הקובץ המוכן להרצה (הסקריפט ארוז בפנים)
-TechCheck.ps1        כל הקוד
-Start.bat            הפעלה עם ממשק מהסקריפט
-Start-CLI.bat        הפעלה בלי ממשק, דוח בלבד
-README.md            הקובץ הזה
-sample-report.html   דוח לדוגמה עם נתוני דמה
-```
+\`\`\`
+TechCheck.exe הקובץ המוכן להרצה (הסקריפט ארוז בפנים)
+TechCheck.ps1 כל הקוד
+Start.bat הפעלה עם ממשק מהסקריפט
+Start-CLI.bat הפעלה בלי ממשק, דוח בלבד
+README.md הקובץ הזה
+sample-report.html דוח לדוגמה עם נתוני דמה
+\`\`\`
 
 ## גרסת Mac (בהמשך)
 
@@ -81,3 +81,16 @@ sample-report.html   דוח לדוגמה עם נתוני דמה
 - נפח תעבורה לפי תהליך דורש כלי מדידה נפרד (ETW). מוצג מספר חיבורים לכל תהליך.
 - בדיקת מהירות אינטרנט מלאה לא נכללת בגרסה הזאת; יש בדיקת תקלות (ראוטר, DNS, יציאה).
 - מהירות מאווררים תלויה בחומרה ובחיישנים שחושפים אותה.
+
+
+## Code signing policy / מדיניות חתימת קוד
+
+Free code signing provided by SignPath.io, certificate by SignPath Foundation.
+
+- Committers and reviewers: [yehuda1988](https://github.com/yehuda1988)
+- Approvers: [yehuda1988](https://github.com/yehuda1988)
+- Privacy policy: This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+- License: MIT, see [LICENSE](LICENSE).
+
+חתימת קוד (Code signing) ניתנת בחינם על ידי SignPath.io, עם תעודה של SignPath Foundation.
+התוכנית לא שולחת מידע לשום מערכת ברשת אלא אם המשתמש ביקש זאת במפורש.
