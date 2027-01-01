@@ -31,7 +31,10 @@ $ErrorActionPreference = 'Continue'
 $ProgressPreference    = 'SilentlyContinue'
 
 $script:AppTitle     = 'TechCheck - בדיקת מחשב לטכנאי'
-$script:Version      = '1.1'
+# Version comes from the exe (version.txt -> csproj -> file version) so the app, the exe, the
+# report and the release tag cannot drift apart. The literal is the fallback for a source run
+# through Start.bat, and CI keeps it equal to version.txt.
+$script:Version      = if (-not [string]::IsNullOrWhiteSpace($env:TECHCHECK_VERSION)) { $env:TECHCHECK_VERSION } else { '1.1' }
 $script:ReadOnlyNote = 'קריאה בלבד: הכלי לא משנה הגדרות, לא מוחק קבצים ולא מתקין דבר.'
 $script:Data         = @{}
 $script:Findings     = New-Object System.Collections.ArrayList
