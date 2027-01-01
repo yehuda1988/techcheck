@@ -5,12 +5,48 @@ on:
     branches: [ main ]
   pull_request:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Publish a release with this tag (for example v1.1). Leave empty to build only.'
+        required: false
+        default: ''
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
+  checks:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Parse the script
+        shell: pwsh
+        run: |
+          $errors = $null
+          $tokens = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path ./TechCheck.ps1), [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Host $_.Message }
+            throw "PowerShell parse errors: $($errors.Count)"
+          }
+          Write-Host "PowerShell parse: OK"
+
+      - name: Version consistency
+        shell: pwsh
+        run: |
+          $version = (Get-Content ./version.txt -Raw).Trim()
+          if ($version -notmatch '^[0-9]+\.[0-9]+$') { throw "version.txt is not major.minor: '$version'" }
+          $script = Get-Content ./TechCheck.ps1 -Raw
+          $m = [regex]::Match($script, "else\s*\{\s*'([0-9]+\.[0-9]+)'\s*\}")
+          if (-not $m.Success) { throw 'the version fallback line was not found in TechCheck.ps1' }
+          if ($m.Groups[1].Value -ne $version) {
+            throw ("version.txt says " + $version + " but TechCheck.ps1 falls back to " + $m.Groups[1].Value)
+          }
+          Write-Host "version: $version"
+
   build:
+    needs: checks
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,3 +71,50 @@ jobs:
           name: TechCheck
           path: out/TechCheck.exe
           if-no-files-found: error
+
+  release:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag != '' }}
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: TechCheck
+          path: out
+
+      - name: Check the tag matches version.txt
+        run: |
+          V=$(tr -d '[:space:]' < version.txt)
+          if [ "v$V" != "${{ inputs.release_tag }}" ]; then
+            echo "The tag ${{ inputs.release_tag }} does not match version.txt ($V)."
+            echo "Bump version.txt and the script fallback first, or use the tag v$V."
+            exit 1
+          fi
+
+      - name: Hash and release notes
+        run: |
+          HASH=$(sha256sum out/TechCheck.exe | cut -d' ' -f1)
+          echo "HASH=$HASH" >> "$GITHUB_ENV"
+          {
+            echo "TechCheck ${{ inputs.release_tag }}"
+            echo ""
+            echo "נבנה ופורסם על ידי GitHub Actions מתוך קומיט ${{ github.sha }}."
+            echo "SHA256 (TechCheck.exe): $HASH"
+            echo ""
+            echo "**הרצה:** מורידים את הקובץ ומפעילים בדאבל-קליק. אין התקנה. אפשר להריץ ישירות מדיסק USB."
+            echo "**אם Windows מציג אזהרת SmartScreen:** \"מידע נוסף\" ואז \"הפעל בכל זאת\". הקובץ אינו חתום."
+            echo ""
+            echo "קריאה בלבד: הכלי לא משנה הגדרות, לא מוחק, לא מתקין ולא שולח מידע לשום מקום."
+            echo ""
+            echo "רישיון MIT. קוד המקור: https://github.com/yehuda1988/techcheck"
+          } > notes.md
+          cat notes.md
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          name: TechCheck ${{ inputs.release_tag }}
+          body_path: notes.md
+          files: out/TechCheck.exe
