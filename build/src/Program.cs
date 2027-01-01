@@ -56,6 +56,7 @@ namespace TechCheck
             string outDir = Path.Combine(dataDir, "Reports");
             try { Directory.CreateDirectory(outDir); } catch { }
             Environment.SetEnvironmentVariable("TECHCHECK_OUTDIR", outDir);
+            Environment.SetEnvironmentVariable("TECHCHECK_VERSION", AppVersion());
             if (reportMode) { Environment.SetEnvironmentVariable("TECHCHECK_MODE", "cli"); }
 
             try
@@ -75,6 +76,30 @@ namespace TechCheck
             }
 
             Fatal("לא ניתן להפעיל את PowerShell במחשב הזה.", null);
+        }
+
+        private static string AppVersion()
+        {
+            // FileVersion carries the version.txt value. AssemblyVersion stays at 1.0.0.0 so the
+            // binding identity does not move on every release, so it cannot be the source here.
+            try
+            {
+                System.Reflection.Assembly asm = System.Reflection.Assembly.GetExecutingAssembly();
+                string fv = null;
+                try { fv = System.Diagnostics.FileVersionInfo.GetVersionInfo(asm.Location).FileVersion; } catch { }
+                if (string.IsNullOrEmpty(fv))
+                {
+                    object[] attrs = asm.GetCustomAttributes(typeof(System.Reflection.AssemblyFileVersionAttribute), false);
+                    if (attrs != null && attrs.Length > 0) { fv = ((System.Reflection.AssemblyFileVersionAttribute)attrs[0]).Version; }
+                }
+                if (!string.IsNullOrEmpty(fv))
+                {
+                    string[] parts = fv.Split('.');
+                    if (parts.Length >= 2) { return parts[0] + "." + parts[1]; }
+                }
+            }
+            catch { }
+            return "1.1";
         }
 
         private static void RunInProcess(string script)
